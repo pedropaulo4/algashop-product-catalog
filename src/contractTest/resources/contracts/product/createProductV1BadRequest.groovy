@@ -11,58 +11,32 @@ Contract.make {
         }
         urlPath("/api/v1/products") {
             body([
-                    name: value(
-                            test(serverValue: "Notebook X11"),
-                            stub(nonBlank())
-                    ),
-                    brand: value(
-                            test(serverValue: "Deep Diver"),
-                            stub(nonBlank())
-                    ),
-                    regularPrice: value(
-                            test(1500.00),
-                            stub(number())
-                    ),
-                    salePrice: value(
-                            test(1000.00),
-                            stub(number())
-                    ),
-                    enabled: value(
-                            test(true),
-                            stub(anyBoolean())
-                    ),
-                    categoryId: value(
-                            test("7f3a9c2e-84b1-4d67-a5f9-21c8e6b0d473"),
-                            stub(anyUuid())
-                    ),
-                    description: value(
-                            test("A Gamer Notebook!"),
-                            stub(optional(nonBlank()))
-                    )
+                    name: ""
             ])
         }
 
     }
 
     response {
-        status 201
+        status 400
         headers {
-            contentType('application/json')
+            contentType('application/problem+json')
         }
         body([
-                id: anyUuid(),
-                addedAt: anyIso8601WithOffset(),
-                name: fromRequest().body('$.name'),
-                brand: fromRequest().body('$.brand'),
-                regularPrice: fromRequest().body('$.regularPrice'),
-                salePrice: fromRequest().body('$.salePrice'),
-                inStock: false,
-                enabled: fromRequest().body('$.enabled'),
-                category: [
-                        id: fromRequest().body('$.categoryId'),
-                        name: "Notebook"
-                ],
-                description: fromRequest().body('$.description')
+                instance: fromRequest().path(),
+                type: "/errors/invalid-fields",
+                title: "Invalid fields",
+                detail: "One or more fields are invalid",
+                fields: [
+                        name: anyNonBlankString(),
+                        brand: anyNonBlankString(),
+                        regularPrice: anyNonBlankString(),
+                        salePrice: anyNonBlankString(),
+                        enabled: anyNonBlankString(),
+                        categoryId: anyNonBlankString()
+                ]
+
+
         ])
     }
 }

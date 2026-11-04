@@ -1,4 +1,4 @@
-package com.algaworks.algashop.product.catolog;
+package com.algaworks.algashop.product.catalog;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

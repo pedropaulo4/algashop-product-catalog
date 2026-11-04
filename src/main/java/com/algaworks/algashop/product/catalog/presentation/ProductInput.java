@@ -1,4 +1,4 @@
-package com.algaworks.algashop.product.catolog.presentation;
+package com.algaworks.algashop.product.catalog.presentation;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

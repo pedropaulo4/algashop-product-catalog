@@ -1,4 +1,4 @@
-package com.algaworks.algashop.product.catalog.presentation;
+package com.algaworks.algashop.product.catalog.application;
 
-public class ResourceNotFoundException {
+public class ResourceNotFoundException extends RuntimeException{
 }

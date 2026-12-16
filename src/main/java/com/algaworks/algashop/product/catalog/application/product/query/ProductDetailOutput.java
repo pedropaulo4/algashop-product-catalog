@@ -28,5 +28,11 @@ public class ProductDetailOutput {
     private CategoryMinimalOutput category;
     private String description;
 
+    private String slug;
+    private Boolean hasDiscount;
+
+    private Integer quantityInStock;
+    private Integer discountPercentageRounded;
+
 
 }

@@ -41,6 +41,7 @@ configurations {
 		extendsFrom annotationProcessor
 	}
 	asciidoctorExt
+	mockitoAgent
 }
 
 dependencies {
@@ -58,6 +59,11 @@ dependencies {
 	testImplementation 'org.springframework.cloud:spring-cloud-starter-contract-verifier'
 	testImplementation 'org.springframework.restdocs:spring-restdocs-mockmvc'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	mockitoAgent('org.mockito:mockito-core') {transitive = false}
 }
 
 dependencyManagement {
@@ -79,6 +85,8 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+
+
 asciidoctor {
 	dependsOn contractTest
 	inputs.dir snippetsDir
@@ -88,4 +96,38 @@ asciidoctor {
 	}
 	baseDirFollowsSourceFile()
 	outputDir = file("build/docs/asciidoc")
+}
+
+
+tasks.named('check') {
+	dependsOn(test, contractTest, integrationTest)
+}
+
+test {
+	filter {
+		excludeTestsMatching("*IT")
+	}
+	jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
+}
+
+tasks.register('integrationTest', Test) {
+	description = 'Run integration tests.'
+	group = 'verification'
+	jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
+
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+
+	shouldRunAfter test
+
+	useJUnitPlatform()
+
+	testLogging {
+		events "passed"
+	}
+
+	filter {
+		includeTestsMatching "*IT"
+		excludeTestsMatching "*Test"
+	}
 }
